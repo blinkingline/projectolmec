@@ -1,0 +1,5 @@
+node_modules
+dist
+dist-server
+*.log
+Gemini_Generated_Image_*.jpeg

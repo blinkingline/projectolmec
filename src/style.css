@@ -1,0 +1,52 @@
+:root { --gold:#f3b84a; --stone:#2a241b; --stone2:#1b1712; --ink:#efe3c8; }
+* { box-sizing: border-box; }
+html, body { margin:0; background:#0b0906; color:var(--ink); font-family: Georgia, 'Palatino Linotype', serif; }
+main { max-width: 1280px; margin: 0 auto; padding: 0 0 2rem; }
+
+#stage { position: relative; aspect-ratio: 16/9; overflow: hidden; background:#000; }
+#scene { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; user-select:none; animation: breathe 7s ease-in-out infinite; transform-origin: 50% 70%; }
+@keyframes breathe { 50% { transform: scale(1.012); } }
+#shade { position:absolute; inset:0; background: radial-gradient(ellipse at 50% 45%, transparent 40%, rgba(0,0,0,.55) 100%); pointer-events:none; animation: flicker 3.1s infinite steps(1); }
+@keyframes flicker { 0%{opacity:1} 17%{opacity:.88} 31%{opacity:1} 52%{opacity:.93} 70%{opacity:1} 84%{opacity:.85} }
+
+/* Eyes glow: positioned in % of the 16:9 stage, matched to the artwork */
+.eye { position:absolute; width:6.2%; aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%;
+  background: radial-gradient(circle, #fff8d6 0%, #ffd25a 25%, rgba(255,160,30,.55) 50%, transparent 72%);
+  mix-blend-mode: screen; opacity: var(--eye, .35); transition: opacity .25s, filter .25s; filter: blur(1px) brightness(var(--bright,1)); pointer-events:none; }
+#eyeL { left:44.9%; top:36.4%; } #eyeR { left:55.1%; top:36.1%; }
+#stage.charging { --eye:.8; --bright:1.3; }
+#stage.flashing { --eye:1; --bright:2.4; }
+#stage.blessed { --eye:1; --bright:1.4; }
+#stage.blessed .eye { background: radial-gradient(circle, #f4fff0 0%, #7dffa0 28%, rgba(40,200,110,.5) 50%, transparent 72%); }
+#stage.scolded .eye { background: radial-gradient(circle, #fff0f0 0%, #ff6a5a 28%, rgba(200,30,20,.5) 50%, transparent 72%); --eye:.95; }
+
+/* Mouth: a dark interior that opens and closes in time with the speech */
+#mouth { position:absolute; left:50.1%; top:58.2%; width:9.2%; height:3.6%; transform:translate(-50%,-50%) scaleY(var(--jaw,.15));
+  border-radius:50%; background: radial-gradient(ellipse, #050302 30%, rgba(5,3,2,.85) 60%, transparent 100%); pointer-events:none; transition: transform .07s; }
+#stage.shaking #scene, #stage.shaking .eye, #stage.shaking #mouth { animation: quake .09s infinite; }
+#stage.shaking #scene { animation: quake .09s infinite; }
+@keyframes quake { 0%{translate:0 0} 25%{translate:-4px 3px} 50%{translate:3px -3px} 75%{translate:-3px -2px} 100%{translate:2px 3px} }
+
+#fx { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; mix-blend-mode: screen; }
+#flash { position:absolute; inset:0; background:#dff0ff; opacity:0; pointer-events:none; }
+#mute { position:absolute; top:.6rem; right:.6rem; background:rgba(0,0,0,.45); border:1px solid #6b5a3a; color:var(--ink); border-radius:8px; padding:.3rem .5rem; cursor:pointer; font-size:1.1rem; }
+
+/* The tablet beneath the stage */
+#tablet { margin: -1.5rem 1rem 0; position:relative; padding: 1.4rem 1.6rem 1.6rem; border-radius: 10px; border:2px solid #5a4a2e;
+  background: linear-gradient(180deg, #342b1f, var(--stone2)); box-shadow: 0 10px 30px rgba(0,0,0,.6), inset 0 0 40px rgba(0,0,0,.5); }
+#speech { min-height: 4.6em; margin:0 0 1rem; font-size: clamp(1.05rem, 2.2vw, 1.4rem); line-height:1.45; text-shadow: 0 1px 0 #000; }
+#speech.advice { color: var(--gold); font-style: italic; }
+#cat { font-size:.78rem; letter-spacing:.2em; text-transform:uppercase; color:#b79a62; margin-bottom:.4rem; }
+.row { display:flex; gap:.6rem; }
+input { flex:1; min-width:0; padding:.75rem .9rem; font: inherit; font-size:1.1rem; color:var(--ink); background:#120f0a; border:1px solid #6b5a3a; border-radius:6px; }
+input:focus { outline: 2px solid var(--gold); }
+button { font: inherit; cursor:pointer; color:var(--ink); background: linear-gradient(#5a4727, #3b2f19); border:1px solid #8a7140; border-radius:8px; padding:.7rem 1.1rem; }
+button:hover:not(:disabled):not([aria-disabled=true]) { background: linear-gradient(#7a6130, #4d3d1f); }
+button:disabled { opacity:.5; cursor:default; }
+#buttons { display:flex; gap:1rem; margin-top:1rem; flex-wrap:wrap; }
+.big { flex:1; min-width:14rem; font-size:1.15rem; letter-spacing:.06em; padding:1rem; text-transform:uppercase; }
+#ask[aria-disabled=true] { opacity:.45; cursor:not-allowed; }
+#ask:not([aria-disabled=true]) { border-color: var(--gold); box-shadow: 0 0 18px rgba(243,184,74,.35); }
+#favors { font-size:.85em; opacity:.85; }
+@media (max-width: 640px) { #tablet { margin: -1rem .4rem 0; padding:1rem; } .row { flex-direction:column; } }
+@media (prefers-reduced-motion: reduce) { #scene, #shade { animation:none; } }

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Geebus — The Oracle of the Sweet Temple</title>
+  <meta name="description" content="Answer Geebus's trivia challenge to earn a word of advice.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗿</text></svg>">
+</head>
+<body>
+  <main>
+    <div id="stage">
+      <img id="scene" src="/geebus.jpg" alt="Geebus, a colossal stone head wearing a beanie and glasses, in a torch-lit temple" draggable="false">
+      <div id="shade"></div>
+      <div class="eye" id="eyeL"></div>
+      <div class="eye" id="eyeR"></div>
+      <div id="mouth"></div>
+      <canvas id="fx"></canvas>
+      <div id="flash"></div>
+      <button id="mute" title="Toggle sound" aria-label="Toggle sound">🔊</button>
+    </div>
+
+    <section id="tablet">
+      <p id="speech" aria-live="polite">Approach, seeker…</p>
+      <form id="quiz" hidden autocomplete="off">
+        <div id="cat"></div>
+        <div class="row">
+          <input id="answer" type="text" maxlength="200" placeholder="Your answer" aria-label="Your answer" autocapitalize="off" spellcheck="false">
+          <button type="submit" id="submit">Answer</button>
+        </div>
+      </form>
+      <div id="buttons">
+        <button id="challenge" class="big">Geebus Challenges You</button>
+        <button id="ask" class="big" aria-disabled="true">Ask Geebus <span id="favors"></span></button>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

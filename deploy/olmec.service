@@ -1,0 +1,14 @@
+[Unit]
+Description=Geebus oracle (sweet.geeb.us)
+After=network.target
+
+[Service]
+User=gee
+WorkingDirectory=/home/gee/olmec
+Environment=PORT=8795
+EnvironmentFile=-/home/gee/olmec.env
+ExecStart=/usr/bin/node dist-server/main.mjs
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
