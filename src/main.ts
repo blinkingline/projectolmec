@@ -113,6 +113,7 @@ async function ask() {
     .then(async (r) => { if (!r.ok) return null; const j = (await r.json()) as { advice: string; total: number }; advanceDeck('a', j.total); return j.advice; }).catch(() => null);
 
   await say(L.draw('r2', L.RITUAL_2), { speed: 22 }); await sleep(700);
+  await say(L.draw('r3', L.RITUAL_3), { speed: 22 }); await sleep(500);
   hold('charging', true); fx.rumble(3.5, 0.35);
   await say(L.draw('r4', L.RITUAL_4), { speed: 24 });
 

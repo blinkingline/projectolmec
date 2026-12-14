@@ -120,6 +120,12 @@ export const RITUAL_2 = [
   'Shut your eyes. Shape your question in your mind. Make it clear. Make it true.',
   'Let the world fall away. Hold your question in your mind and in your heart, and speak it to no one.',
 ];
+export const RITUAL_3 = [
+  'Focus. See your question as a flame…',
+  'Breathe. Hold your question steady, like a candle in the wind…',
+  'Concentrate. Let your question grow brighter…',
+  'Hold your thought. Feed the flame…',
+];
 export const RITUAL_4 = [
   'Do not break your concentration. The spirits are gathering…',
   'Do not open your eyes. The temple is stirring…',
