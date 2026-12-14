@@ -1,4 +1,4 @@
-# Geebus — the Oracle of the Sweet Temple (sweet.geeb.us)
+# Geebus — the Oracle of the Ancient Temple (sweet.geeb.us)
 
 A stone idol (art: `public/geebus.jpg`) who tests you with Learned League-style trivia. Answer correctly to earn one *favor*; spend a favor on "Ask Geebus" for a Zoltar-style ritual (rumbling, lightning, flashing eyes) and a piece of advice.
 
