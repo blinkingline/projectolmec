@@ -12,7 +12,15 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 // ---- persistence: favors are signed tokens; seen ids avoid repeats ----
 const load = <T,>(k: string, d: T): T => { try { return JSON.parse(localStorage.getItem(k) || '') as T; } catch { return d; } };
 let boons: string[] = load('olmec.boons', []);
-let seen: string[] = load('olmec.seen', []);
+// No-repeat decks: the server turns (seed, n) into a shuffled order; we just count up and reseed once the deck is used.
+type Deck = { seed: string; n: number };
+const newSeed = () => Math.random().toString(36).slice(2, 12);
+const decks: Record<'q' | 'a', Deck> = { q: load('olmec.deck.q', { seed: newSeed(), n: 0 }), a: load('olmec.deck.a', { seed: newSeed(), n: 0 }) };
+function advanceDeck(k: 'q' | 'a', total: number) {
+  const d = decks[k]; d.n++;
+  if (d.n >= total) { d.seed = newSeed(); d.n = 0; }
+  localStorage.setItem(`olmec.deck.${k}`, JSON.stringify(d));
+}
 const expOf = (t: string) => Number(t.split('.')[2]);
 const saveBoons = () => { boons = boons.filter((b) => expOf(b) > Date.now()); localStorage.setItem('olmec.boons', JSON.stringify(boons)); renderFavors(); };
 function renderFavors() {
@@ -48,13 +56,13 @@ async function challenge() {
   if (busy) return;
   lock(true); quiz.hidden = true;
   try {
-    const r = await fetch(`/api/challenge?seen=${encodeURIComponent(seen.slice(-120).join(','))}`);
+    const r = await fetch(`/api/challenge?seed=${decks.q.seed}&n=${decks.q.n}`);
     if (!r.ok) throw new Error();
-    const c = await r.json() as { token: string; id: string; category: string; question: string };
+    const c = await r.json() as { token: string; category: string; question: string; total: number };
     token = c.token;
-    seen.push(c.id); localStorage.setItem('olmec.seen', JSON.stringify(seen.slice(-400)));
+    advanceDeck('q', c.total);
     fx.rumble(1.2, 0.3);
-    await say(L.pick(L.CHALLENGE_INTRO));
+    await say(L.draw('intro', L.CHALLENGE_INTRO));
     await sleep(300);
     cat.textContent = c.category;
     await say(c.question);
@@ -80,11 +88,11 @@ quiz.addEventListener('submit', async (e) => {
       boons.push(res.boon!); saveBoons();
       fx.tone([523, 659, 784, 1047]); fx.flash(0.25);
       void mood('blessed');
-      await say(L.pick(L.PRAISE));
+      await say(L.draw('praise', L.PRAISE));
     } else {
       fx.tone([196, 147], 0.3, 'sawtooth'); hold('shaking', true); setTimeout(() => hold('shaking', false), 450);
       void mood('scolded');
-      await say(`${L.pick(L.SCOLD)} The answer was: ${res.answer}.`);
+      await say(`${L.draw('scold', L.SCOLD)} The answer was: ${res.answer}.`);
     }
   } catch {
     quiz.hidden = true;
@@ -97,18 +105,18 @@ quiz.addEventListener('submit', async (e) => {
 // ---- asking for advice: the Zoltar ritual ----
 async function ask() {
   if (busy) return;
-  if (!boons.length) { await say(L.pick(L.NEED_FAVOR)); return; }
+  if (!boons.length) { await say(L.draw('need', L.NEED_FAVOR)); return; }
   lock(true); quiz.hidden = true;
   const boon = boons.shift()!; saveBoons();
   // Fetch in the background while the ritual plays.
-  const pending: Promise<string | null> = fetch('/api/advice', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ boon }) })
-    .then(async (r) => (r.ok ? ((await r.json()) as { advice: string }).advice : null)).catch(() => null);
+  const pending: Promise<string | null> = fetch('/api/advice', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ boon, seed: decks.a.seed, n: decks.a.n }) })
+    .then(async (r) => { if (!r.ok) return null; const j = (await r.json()) as { advice: string; total: number }; advanceDeck('a', j.total); return j.advice; }).catch(() => null);
 
-  await say(L.RITUAL[0]); await sleep(600);
-  await say(L.RITUAL[1]); await sleep(900);
+  await say(L.draw('r1', L.RITUAL_1)); await sleep(600);
+  await say(L.draw('r2', L.RITUAL_2)); await sleep(900);
   hold('charging', true); fx.rumble(5, 0.35);
-  await say(L.RITUAL[2]); await sleep(1500);
-  await say(L.RITUAL[3], { speed: 40 });
+  await say(L.draw('r3', L.RITUAL_3)); await sleep(1500);
+  await say(L.draw('r4', L.RITUAL_4), { speed: 40 });
 
   // Escalation: shaking, lightning, eye flashes, then a final flash
   hold('shaking', true); fx.rumble(5.5, 0.7);

@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { loadBank, type Q } from './bank';
+import { deckIndex } from './deck';
 import { isCorrect } from './match';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -66,17 +67,13 @@ function readJson(req: http.IncomingMessage): Promise<Record<string, unknown>> {
     req.on('error', reject);
   });
 }
-const pick = <T,>(a: T[]): T => a[crypto.randomInt(a.length)];
 
 async function api(req: http.IncomingMessage, res: http.ServerResponse, url: URL) {
   const route = `${req.method} ${url.pathname}`;
 
   if (route === 'GET /api/challenge') {
-    const seen = new Set((url.searchParams.get('seen') || '').split(',').slice(0, 300));
-    let pool = BANK.filter((q) => !seen.has(q.id));
-    if (!pool.length) pool = BANK;
-    const q = pick(pool);
-    return json(res, 200, { token: mint('c', q.id, CHALLENGE_TTL), id: q.id, category: q.cat, question: q.q });
+    const q = BANK[deckIndex(BANK.length, url.searchParams.get('seed'), url.searchParams.get('n'))];
+    return json(res, 200, { token: mint('c', q.id, CHALLENGE_TTL), category: q.cat, question: q.q, total: BANK.length });
   }
 
   if (route === 'POST /api/answer') {
@@ -94,7 +91,7 @@ async function api(req: http.IncomingMessage, res: http.ServerResponse, url: URL
     const body = await readJson(req);
     const t = open(body.boon, 'b');
     if (!t || !consume(body.boon as string, t.exp)) return json(res, 403, { error: 'You have not earned this.' });
-    return json(res, 200, { advice: pick(ADVICE) });
+    return json(res, 200, { advice: ADVICE[deckIndex(ADVICE.length, body.seed, body.n)], total: ADVICE.length });
   }
 
   return json(res, 404, { error: 'not found' });
