@@ -4,7 +4,7 @@ import * as L from './lines';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const stage = $('stage'), speech = $('speech'), quiz = $('quiz') as HTMLFormElement;
-const answer = $<HTMLInputElement>('answer'), submit = $('submit'), cat = $('cat');
+const answer = $<HTMLInputElement>('answer'), submit = $('submit');
 const askBtn = $('ask'), chBtn = $('challenge'), favorsEl = $('favors'), mute = $('mute');
 const fx = new FX($<HTMLCanvasElement>('fx'), $('flash'));
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -64,7 +64,6 @@ async function challenge() {
     fx.rumble(1.2, 0.3);
     await say(L.draw('intro', L.CHALLENGE_INTRO));
     await sleep(300);
-    cat.textContent = c.category;
     await say(c.question);
     quiz.hidden = false; answer.value = ''; answer.focus();
   } catch {

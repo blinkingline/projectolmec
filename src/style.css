@@ -39,7 +39,6 @@ main { width: var(--w); min-width: 20rem; height:100dvh; margin: 0 auto; display
   background: linear-gradient(180deg, #342b1f, var(--stone2)); box-shadow: 0 10px 30px rgba(0,0,0,.6), inset 0 0 40px rgba(0,0,0,.5); }
 #speech { min-height: 3em; margin:0 0 .7rem; font-size: clamp(.95rem, 2.4vh, 1.3rem); line-height:1.45; text-shadow: 0 1px 0 #000; }
 #speech.advice { color: var(--gold); font-style: italic; }
-#cat { font-size:.78rem; letter-spacing:.2em; text-transform:uppercase; color:#b79a62; margin-bottom:.4rem; }
 .row { display:flex; gap:.6rem; }
 input { flex:1; min-width:0; padding:.55rem .8rem; font: inherit; font-size:1.05rem; color:var(--ink); background:#120f0a; border:1px solid #6b5a3a; border-radius:6px; }
 input:focus { outline: 2px solid var(--gold); }
