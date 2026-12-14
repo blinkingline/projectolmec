@@ -37,6 +37,15 @@ describe('question bank', () => {
   });
 });
 
+describe('surnames', () => {
+  it('accepts a surname alone for who-questions', () => {
+    const q = bank.find((x) => x.q.includes('Blade Runner'))!;
+    expect(isCorrect('Scott', q.a)).toBe(true);
+    expect(isCorrect('ridley scott', q.a)).toBe(true);
+    expect(isCorrect('Ridley', q.a)).toBe(false);
+  });
+});
+
 describe('answer matching', () => {
   it('ignores case, articles, accents and punctuation', () => {
     expect(isCorrect('the TIGRIS', ['Tigris'])).toBe(true);
