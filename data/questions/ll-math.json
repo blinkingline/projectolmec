@@ -1,0 +1,56 @@
+{
+"category": "Math",
+"questions": [
+[
+"In the quadratic formula, what expression is the discriminant?",
+"b^2 - 4ac",
+"b² - 4ac",
+"b2 - 4ac"
+],
+[
+"This geographical curve, similar in shape to the path followed by a projectile fired into the air, is a conic section obtained by the intersection of a right circular cone and a plane.",
+"Parabola"
+],
+[
+"Give a numerical example of what is known in recreational mathematics as a repunit.",
+"1",
+"11",
+"111",
+"1111",
+"11111"
+],
+[
+"The mathematical field of analytic geometry, also known as coordinate geometry, was once more commonly known by a term named after what man, a French mathematician and philosopher?",
+"Rene Descartes"
+],
+[
+"What is the decimal number which is expressed in binary as 1001011, and in hexadecimal as 4B?",
+"75"
+],
+[
+"The sequence of numbers which begins 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377? is named after what Italian mathematician?",
+"Fibonacci"
+],
+[
+"If f(x) = ln(x), f'(x)= ?",
+"1",
+"X"
+],
+[
+"Excluding 0 and 1, what is the smallest square number which is also a cube number?",
+"64"
+],
+[
+"A classic math problem, called the Ass and Mule Problem and allegedly first posed by Euclid, is formulated as such: The mule says, \"If you gave me one of your sacks, I would have as many as you.\" The ass replies, \"If you gave one of your sacks, I would have twice as many as you.\" How many sacks, then, does the mule have?",
+"Five"
+],
+[
+"What is the ratio of the circumference of any circle to its diameter?",
+"Pi"
+],
+[
+"a natural logarithm is defined as a logarithm to the base of what unique real number?",
+"e"
+]
+]
+}
