@@ -15,7 +15,7 @@ export function draw<T>(key: string, items: T[]): T {
   return pick;
 }
 
-export const GREETING = 'Approach, seeker. I am Geebus, keeper of the Sweet Temple. Prove your mind, and I shall open mine.';
+export const GREETING = 'Approach, seeker. I am Geebus, keeper of this ancient temple. Prove your mind, and I shall open mine.';
 
 export const NEED_FAVOR = [
   'You have not earned my counsel. Answer my challenge first.',
