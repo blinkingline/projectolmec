@@ -121,6 +121,7 @@ function serveStatic(res: http.ServerResponse, pathname: string) {
 
 http.createServer((req, res) => {
   const url = new URL(req.url || '/', 'http://x');
+  if (url.pathname === '/healthz') { res.writeHead(200).end('ok'); return; }
   if (url.pathname.startsWith('/api/')) {
     const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
     if (limited(ip)) return json(res, 429, { error: 'Slow down, mortal.' });
