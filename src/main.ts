@@ -112,28 +112,26 @@ async function ask() {
   const pending: Promise<string | null> = fetch('/api/advice', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ boon, seed: decks.a.seed, n: decks.a.n }) })
     .then(async (r) => { if (!r.ok) return null; const j = (await r.json()) as { advice: string; total: number }; advanceDeck('a', j.total); return j.advice; }).catch(() => null);
 
-  await say(L.draw('r1', L.RITUAL_1)); await sleep(600);
-  await say(L.draw('r2', L.RITUAL_2)); await sleep(900);
-  hold('charging', true); fx.rumble(5, 0.35);
-  await say(L.draw('r3', L.RITUAL_3)); await sleep(1500);
-  await say(L.draw('r4', L.RITUAL_4), { speed: 40 });
+  await say(L.draw('r2', L.RITUAL_2), { speed: 22 }); await sleep(700);
+  hold('charging', true); fx.rumble(3.5, 0.35);
+  await say(L.draw('r4', L.RITUAL_4), { speed: 24 });
 
   // Escalation: shaking, lightning, eye flashes, then a final flash
-  hold('shaking', true); fx.rumble(5.5, 0.7);
-  for (let i = 0; i < 9; i++) {
+  hold('shaking', true); fx.rumble(3.5, 0.7);
+  for (let i = 0; i < 5; i++) {
     fx.bolt();
-    hold('flashing', true); await sleep(120); hold('flashing', false);
-    await sleep(180 + Math.random() * 520 - i * 20);
+    hold('flashing', true); await sleep(110); hold('flashing', false);
+    await sleep(140 + Math.random() * 260);
   }
   fx.bolt(); fx.flash(1); hold('flashing', true);
-  await sleep(500);
+  await sleep(350);
   hold('shaking', false); hold('flashing', false); hold('charging', false);
-  stage.classList.add('flashing'); await sleep(250); stage.classList.remove('flashing');
+  stage.classList.add('flashing'); await sleep(200); stage.classList.remove('flashing');
 
   const advice = await pending;
   if (advice) {
     void mood('blessed', 4000);
-    await say(advice, { cls: 'advice', speed: 45 });
+    await say(advice, { cls: 'advice', speed: 32 });
   } else {
     boons.unshift(boon); saveBoons();
     await say(L.SILENT);

@@ -114,23 +114,11 @@ export const SCOLD = [
   'No. And yet you have the courage to try again, which is something.',
 ];
 
-export const RITUAL_1 = [
-  'Place your hands upon the ancient stone, seeker.',
-  'Step closer. Lay your palms upon the cool stone.',
-  'Quiet your breath. The oracle awakens.',
-  'The ritual begins. Let nothing disturb it.',
-];
 export const RITUAL_2 = [
   'Close your eyes. Hold your question within your heart. Do not speak it aloud.',
   'Close your eyes and think only of your question. Do not whisper it. The spirits can hear your thoughts.',
   'Shut your eyes. Shape your question in your mind. Make it clear. Make it true.',
   'Let the world fall away. Hold your question in your mind and in your heart, and speak it to no one.',
-];
-export const RITUAL_3 = [
-  'Focus. See your question as a flame. Feed it all your attention…',
-  'Focus harder. Let your question grow brighter, and brighter still…',
-  'Breathe. Hold your question steady, like a candle in a great wind…',
-  'Concentrate. Your question is a stone dropped into the well of the future…',
 ];
 export const RITUAL_4 = [
   'Do not break your concentration. The spirits are gathering…',
